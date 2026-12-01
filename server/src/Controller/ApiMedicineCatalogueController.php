@@ -29,7 +29,7 @@ final class ApiMedicineCatalogueController
         $payload = json_decode($request->getContent(), true);
         $query = is_array($payload) ? ($payload['q'] ?? null) : null;
         if (!is_string($query)) throw new HttpException(Response::HTTP_BAD_REQUEST);
-        return new JsonResponse(['medicines' => $this->catalogue->search($query, (int) $tenant->getId()), 'catalogueReady' => $this->catalogue->imported()], Response::HTTP_OK, ['Cache-Control' => 'private, no-store']);
+        return new JsonResponse(['medicines' => $this->catalogue->search($query, (int) $tenant->getId(), $tenant->assumesMedicineAvailabilityFreshForDebug()), 'catalogueReady' => $this->catalogue->imported()], Response::HTTP_OK, ['Cache-Control' => 'private, no-store']);
     }
 
     #[Route('/api/v1/admin/medicines/debug', methods: ['GET'])]

@@ -15,6 +15,7 @@ interface BrandingResponse {
     readonly allowDuplicateReceiptImports: boolean;
     readonly showCustomerDebugOutput: boolean;
     readonly medicineAvailabilityEnabled: boolean;
+    readonly medicineAvailabilityAssumeFreshForDebug: boolean;
     readonly websiteUrl: string | null;
     readonly appNoticeEnabled: boolean;
     readonly appNoticeTitle: string | null;
@@ -57,6 +58,10 @@ export class ThemeService {
     return this.theme.medicineAvailabilityEnabled;
   }
 
+  get medicineAvailabilityAssumeFreshForDebug(): boolean {
+    return this.theme.medicineAvailabilityAssumeFreshForDebug;
+  }
+
   async initialize(): Promise<void> {
     this.document.documentElement.dataset['theme'] = this.theme.id;
 
@@ -74,6 +79,7 @@ export class ThemeService {
         allowDuplicateReceiptImports: branding.allowDuplicateReceiptImports,
         showCustomerDebugOutput: branding.showCustomerDebugOutput,
         medicineAvailabilityEnabled: branding.medicineAvailabilityEnabled ?? false,
+        medicineAvailabilityAssumeFreshForDebug: branding.medicineAvailabilityAssumeFreshForDebug ?? false,
         websiteUrl: branding.websiteUrl,
         appNoticeEnabled: branding.appNoticeEnabled,
         appNoticeTitle: branding.appNoticeTitle,
