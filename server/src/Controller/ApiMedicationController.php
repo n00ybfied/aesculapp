@@ -170,7 +170,7 @@ final class ApiMedicationController
             'id' => $medication->id,
             'name' => $this->cipher->decrypt($medication->encryptedName, $this->context($medication, 'name')),
             'cataloguePzn' => $pzn,
-            'availability' => $pzn === null ? null : ($this->catalogue->find($pzn, (int) $medication->tenant->getId()) ?? ['pzn' => $pzn, 'name' => 'Katalogartikel nicht mehr vorhanden', 'pack' => '', 'status' => 'unknown']),
+            'availability' => $pzn === null ? null : ($this->catalogue->find($pzn, (int) $medication->tenant->getId(), $medication->tenant->assumesMedicineAvailabilityFreshForDebug()) ?? ['pzn' => $pzn, 'name' => 'Katalogartikel nicht mehr vorhanden', 'pack' => '', 'status' => 'unknown']),
             'dosage' => $medication->encryptedDosage === null ? null : $this->cipher->decrypt($medication->encryptedDosage, $this->context($medication, 'dosage')),
             'schedule' => $medication->encryptedSchedule === null ? null : $this->cipher->decrypt($medication->encryptedSchedule, $this->context($medication, 'schedule')),
             'notes' => $medication->encryptedNotes === null ? null : $this->cipher->decrypt($medication->encryptedNotes, $this->context($medication, 'notes')),

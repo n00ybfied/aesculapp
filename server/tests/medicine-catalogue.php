@@ -31,6 +31,10 @@ try {
     medicineCheck(count($catalogue->search('TEST GRUEN', $tenantId)) === 1, 'Name autocomplete should find the article.');
     $db->executeStatement('UPDATE medicine_import SET source_mtime = ? WHERE source_key = ?', [gmdate('Y-m-d H:i:s', time() - 3600), 'stock:'.$tenantId]);
     medicineCheck($catalogue->find('9999999', $tenantId)['status'] === 'unknown', 'Stale stock must not show green.');
+    medicineCheck($catalogue->find('9999999', $tenantId, true)['status'] === 'available', 'Explicit debug override should calculate a status from stale stock.');
+    medicineCheck($catalogue->search('TEST GRUEN', $tenantId, true)[0]['status'] === 'available', 'Debug search and personal medication lookup must use the same override.');
+    $db->executeStatement('DELETE FROM medicine_import WHERE source_key = ?', ['stock:'.$tenantId]);
+    medicineCheck($catalogue->find('9999999', $tenantId, true)['status'] === 'unknown', 'Debug override must not invent a status without an imported stock snapshot.');
     echo "MEDICINE_CATALOGUE_OK\n";
 } finally {
     $db->rollBack();

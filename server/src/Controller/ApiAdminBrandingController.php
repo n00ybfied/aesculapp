@@ -96,6 +96,10 @@ final class ApiAdminBrandingController
         if ($request->request->has('medicineAvailabilityEnabled')) {
             $tenant->setMedicineAvailabilityEnabled($request->request->get('medicineAvailabilityEnabled') === 'true');
         }
+        if ($request->request->has('medicineAvailabilityAssumeFreshForDebug')) {
+            if (!$this->isTenantAdmin()) return new JsonResponse(['message' => 'Nur Apotheken-Admins dürfen den Medikamenten-Testmodus ändern.'], Response::HTTP_FORBIDDEN);
+            $tenant->setMedicineAvailabilityAssumeFreshForDebug($request->request->get('medicineAvailabilityAssumeFreshForDebug') === 'true');
+        }
         $startedGameOverride = $request->request->get('allowStartedPrizeGameEdits');
         if ($startedGameOverride !== null) {
             if (!$this->isTenantAdmin()) return new JsonResponse(['message' => 'Nur Apotheken-Admins dürfen den Gewinnspiel-Debug-Override ändern.'], Response::HTTP_FORBIDDEN);
@@ -228,6 +232,7 @@ final class ApiAdminBrandingController
     {
         $origin = $request->getSchemeAndHttpHost();
         $branding = ['logoUrl' => $tenant->getLogoPath() ? $origin.$tenant->getLogoPath() : null, 'squareLogoUrl' => $tenant->getSquareLogoPath() ? $origin.$tenant->getSquareLogoPath() : null, 'faviconUrl' => $tenant->getFaviconPath() ? $origin.$tenant->getFaviconPath() : null, 'initialPoints' => $tenant->getInitialPoints(), 'profileCompletionBonusPoints' => $tenant->getProfileCompletionBonusPoints(), 'referralBonusPoints' => $tenant->getReferralBonusPoints(), 'birthdayBonusPoints' => $tenant->getBirthdayBonusPoints(), 'pointsPerEuro' => $tenant->getPointsPerEuro(), 'redemptionDurationMinutes' => $tenant->getRedemptionDurationMinutes(), 'appointmentBookingFutureDays' => $tenant->getAppointmentBookingFutureDays(), 'appointmentCancellationHours' => $tenant->getAppointmentCancellationHours(), 'appointmentStaffConfirmationEnabled' => $tenant->isAppointmentStaffConfirmationEnabled(), 'showAppointmentStaffNames' => $tenant->showsAppointmentStaffNames(), 'medicineAvailabilityEnabled' => $tenant->isMedicineAvailabilityEnabled(), 'allowDuplicateReceiptImports' => $tenant->allowsDuplicateReceiptImports(), 'showCustomerDebugOutput' => $tenant->showsCustomerDebugOutput(), 'allowStartedPrizeGameEdits' => $tenant->allowsStartedPrizeGameEdits(), 'familyPointSharingEnabled' => $tenant->isFamilyPointSharingEnabled(), 'familyPointSharingLocked' => $tenant->isFamilyPointSharingLocked(), 'websiteUrl' => $tenant->getWebsiteUrl(), 'appNoticeEnabled' => $tenant->isAppNoticeEnabled(), 'appNoticeTitle' => $tenant->getAppNoticeTitle(), 'appNoticeHtml' => $this->richText->sanitize($tenant->getAppNoticeHtml() ?? ''), 'birthdayGreetingEnabled' => $tenant->isBirthdayGreetingEnabled(), 'birthdayGreetingTitle' => $tenant->getBirthdayGreetingTitle(), 'birthdayGreetingText' => $tenant->getBirthdayGreetingText(), 'birthdayGreetingImageUrl' => $tenant->getBirthdayGreetingImagePath() ? $origin.$tenant->getBirthdayGreetingImagePath() : null];
+        $branding['medicineAvailabilityAssumeFreshForDebug'] = $tenant->assumesMedicineAvailabilityFreshForDebug();
         if ($includeSmtp) { $branding['receiptQrPrefix'] = $tenant->getReceiptQrPrefix(); }
         if ($includeSmtp) { $branding += ['smtpHost' => $tenant->getSmtpHost(), 'smtpPort' => $tenant->getSmtpPort(), 'smtpEncryption' => $tenant->getSmtpEncryption(), 'smtpUsername' => $tenant->getSmtpUsername(), 'smtpFrom' => $tenant->getSmtpFrom(), 'smtpPasswordConfigured' => $tenant->getSmtpPasswordEncrypted() !== null]; }
         return $branding;

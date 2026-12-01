@@ -9,6 +9,7 @@ export interface ThemeDefinition {
   readonly allowDuplicateReceiptImports: boolean;
   readonly showCustomerDebugOutput: boolean;
   readonly medicineAvailabilityEnabled: boolean;
+  readonly medicineAvailabilityAssumeFreshForDebug: boolean;
   readonly websiteUrl: string | null;
   readonly appNoticeEnabled: boolean;
   readonly appNoticeTitle: string | null;
@@ -37,6 +38,7 @@ export const activeTheme: ThemeDefinition = {
   allowDuplicateReceiptImports: false,
   showCustomerDebugOutput: false,
   medicineAvailabilityEnabled: false,
+  medicineAvailabilityAssumeFreshForDebug: false,
   websiteUrl: null,
   appNoticeEnabled: false,
   appNoticeTitle: null,

@@ -209,6 +209,11 @@
         </label>
         @if (auth.isTenantAdmin()) {
           <label class="confirmation debug-warning">
+            <input name="medicineAvailabilityAssumeFreshForDebug" type="checkbox" [(ngModel)]="medicineAvailabilityAssumeFreshForDebug" />
+            <span>Medikamenten-Testdaten trotz veraltetem Bestandsstand als verfügbar oder lieferbar berechnen.</span>
+          </label>
+          <small>Nur zum Testen: Die importierte Bestandsliste ist historisch. Bei aktivierter Kundenabfrage werden Ergebnisse ausdrücklich als Testdaten gekennzeichnet. Vor dem Livegang deaktivieren und diese Debug-Funktion aus dem Produkt entfernen.</small>
+          <label class="confirmation debug-warning">
             <input name="allowStartedPrizeGameEdits" type="checkbox" [(ngModel)]="allowStartedPrizeGameEdits" />
             <span>Gestartete Glücksräder trotz bestehender Teilnahmen bearbeiten.</span>
           </label>
