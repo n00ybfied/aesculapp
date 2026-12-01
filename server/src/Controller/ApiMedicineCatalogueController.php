@@ -25,6 +25,7 @@ final class ApiMedicineCatalogueController
         $tenant = $this->tenant->get();
         $membership = $user instanceof User ? $this->memberships->findForUserAndTenant($user, $tenant) : null;
         if ($membership === null || !in_array('ROLE_CUSTOMER', $membership->getRoles(), true)) throw new HttpException(Response::HTTP_FORBIDDEN);
+        if (!$tenant->isMedicineAvailabilityEnabled()) throw new HttpException(Response::HTTP_NOT_FOUND);
         $payload = json_decode($request->getContent(), true);
         $query = is_array($payload) ? ($payload['q'] ?? null) : null;
         if (!is_string($query)) throw new HttpException(Response::HTTP_BAD_REQUEST);

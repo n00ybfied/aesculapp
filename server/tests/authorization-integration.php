@@ -92,7 +92,10 @@ try {
     expectsStatus(fn () => $catalogueApiA->search($medicineQuery), 403);
 
     authenticate($storage, $ownerA, ['ROLE_CUSTOMER']);
+    expectsStatus(fn () => $catalogueApiA->search($medicineQuery), 404);
+    $activeTenant->setMedicineAvailabilityEnabled(true);
     expectsStatus(fn () => $catalogueApiA->search($medicineQuery), 200);
+    $activeTenant->setMedicineAvailabilityEnabled(false);
     expectsStatus(fn () => $catalogueApiA->debug(new Symfony\Component\HttpFoundation\Request()), 403);
     authenticate($storage, $staffA, ['ROLE_TENANT_ADMIN']);
     expectsStatus(fn () => $catalogueApiA->search($medicineQuery), 403);
@@ -105,6 +108,17 @@ try {
     ]));
     authorizationCheck($created->getStatusCode() === 201, 'Owner must be able to create their own medication.');
     $medicationId = json_decode((string) $created->getContent(), true, 512, JSON_THROW_ON_ERROR)['medication']['id'];
+    $medicationEntity = $entityManager->getRepository(App\Entity\Medication::class)->find($medicationId);
+    $medicationEntity->encryptedCataloguePzn = $cipher->encrypt('0001181', 'medication:'.$activeTenant->getId().':'.$ownerA->getId().':'.$medicationId.':catalogue-pzn');
+    $entityManager->flush();
+    $hiddenMedication = json_decode((string) $medicationsA->list(new Symfony\Component\HttpFoundation\Request())->getContent(), true, 512, JSON_THROW_ON_ERROR)['medications'][0];
+    authorizationCheck($hiddenMedication['cataloguePzn'] === null && $hiddenMedication['availability'] === null, 'Disabled availability must not expose a catalogue link or status.');
+    expectsStatus(fn () => $medicationsA->update($medicationId, new Symfony\Component\HttpFoundation\Request([], ['name' => 'Updated private medication', 'schedule' => '1-0-0-1', 'dosage' => '', 'notes' => '', 'refillDate' => '', 'cataloguePzn' => ''])), 200);
+    authorizationCheck($medicationEntity->encryptedCataloguePzn !== null, 'Editing while disabled must preserve an existing catalogue link.');
+    $activeTenant->setMedicineAvailabilityEnabled(true);
+    $visibleMedication = json_decode((string) $medicationsA->list(new Symfony\Component\HttpFoundation\Request())->getContent(), true, 512, JSON_THROW_ON_ERROR)['medications'][0];
+    authorizationCheck($visibleMedication['cataloguePzn'] === '0001181', 'Re-enabling availability must restore an existing catalogue link.');
+    $activeTenant->setMedicineAvailabilityEnabled(false);
     $storedName = $entityManager->getConnection()->fetchOne('SELECT encrypted_name FROM medication WHERE id = ?', [$medicationId]);
     authorizationCheck(is_string($storedName) && str_starts_with($storedName, 'v1:') && !str_contains($storedName, 'Private medication'), 'Private medication name must remain encrypted at rest.');
 

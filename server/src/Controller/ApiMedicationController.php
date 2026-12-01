@@ -96,7 +96,7 @@ final class ApiMedicationController
         $notes = $this->text($request->request->get('notes'), 0, 2000, true);
         $refillDate = $this->date($request->request->get('refillDate'));
         $pzn = $request->request->get('cataloguePzn');
-        if ($pzn !== null && $pzn !== '' && (!is_string($pzn) || !preg_match('/^\d{7}$/D', $pzn) || $this->catalogue->find($pzn, (int) $medication->tenant->getId()) === null)) {
+        if ($medication->tenant->isMedicineAvailabilityEnabled() && $pzn !== null && $pzn !== '' && (!is_string($pzn) || !preg_match('/^\d{7}$/D', $pzn) || $this->catalogue->find($pzn, (int) $medication->tenant->getId()) === null)) {
             throw new HttpException(Response::HTTP_UNPROCESSABLE_ENTITY, 'Bitte wählen Sie einen gültigen Katalogartikel.');
         }
         if ($name === false || $dosage === false || $schedule === false || $notes === false || $refillDate === false) {
@@ -107,7 +107,7 @@ final class ApiMedicationController
         $medication->encryptedDosage = $dosage === null ? null : $this->cipher->encrypt($dosage, $this->context($medication, 'dosage'));
         $medication->encryptedSchedule = $schedule === null ? null : $this->cipher->encrypt($schedule, $this->context($medication, 'schedule'));
         $medication->encryptedNotes = $notes === null ? null : $this->cipher->encrypt($notes, $this->context($medication, 'notes'));
-        if ($request->request->has('cataloguePzn')) {
+        if ($medication->tenant->isMedicineAvailabilityEnabled() && $request->request->has('cataloguePzn')) {
             $medication->encryptedCataloguePzn = $pzn === null || $pzn === '' ? null : $this->cipher->encrypt($pzn, $this->context($medication, 'catalogue-pzn'));
         }
         $medication->refillDate = $refillDate;
@@ -165,7 +165,7 @@ final class ApiMedicationController
     /** @return array<string, bool|int|string|null> */
     private function serialize(Medication $medication): array
     {
-        $pzn = $medication->encryptedCataloguePzn === null ? null : $this->cipher->decrypt($medication->encryptedCataloguePzn, $this->context($medication, 'catalogue-pzn'));
+        $pzn = !$medication->tenant->isMedicineAvailabilityEnabled() || $medication->encryptedCataloguePzn === null ? null : $this->cipher->decrypt($medication->encryptedCataloguePzn, $this->context($medication, 'catalogue-pzn'));
         return [
             'id' => $medication->id,
             'name' => $this->cipher->decrypt($medication->encryptedName, $this->context($medication, 'name')),

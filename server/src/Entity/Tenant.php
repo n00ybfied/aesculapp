@@ -66,6 +66,8 @@ class Tenant
     #[ORM\Column(options: ['default' => false])]
     private bool $showCustomerDebugOutput = false;
     #[ORM\Column(options: ['default' => false])]
+    private bool $medicineAvailabilityEnabled = false;
+    #[ORM\Column(options: ['default' => false])]
     private bool $allowStartedPrizeGameEdits = false;
     #[ORM\Column(length: 120, nullable: true)]
     private ?string $receiptQrPrefix = null;
@@ -156,6 +158,8 @@ class Tenant
     public function setAllowDuplicateReceiptImports(bool $value): void { $this->allowDuplicateReceiptImports = $value; }
     public function showsCustomerDebugOutput(): bool { return $this->showCustomerDebugOutput; }
     public function setShowCustomerDebugOutput(bool $value): void { $this->showCustomerDebugOutput = $value; }
+    public function isMedicineAvailabilityEnabled(): bool { return $this->medicineAvailabilityEnabled; }
+    public function setMedicineAvailabilityEnabled(bool $value): void { $this->medicineAvailabilityEnabled = $value; }
     public function allowsStartedPrizeGameEdits(): bool { return $this->allowStartedPrizeGameEdits; }
     public function setAllowStartedPrizeGameEdits(bool $value): void { $this->allowStartedPrizeGameEdits = $value; }
     public function getReceiptQrPrefix(): ?string { return $this->receiptQrPrefix; }

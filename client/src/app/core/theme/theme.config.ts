@@ -8,6 +8,7 @@ export interface ThemeDefinition {
   readonly redemptionDurationMinutes: number;
   readonly allowDuplicateReceiptImports: boolean;
   readonly showCustomerDebugOutput: boolean;
+  readonly medicineAvailabilityEnabled: boolean;
   readonly websiteUrl: string | null;
   readonly appNoticeEnabled: boolean;
   readonly appNoticeTitle: string | null;
@@ -35,6 +36,7 @@ export const activeTheme: ThemeDefinition = {
   redemptionDurationMinutes: 5,
   allowDuplicateReceiptImports: false,
   showCustomerDebugOutput: false,
+  medicineAvailabilityEnabled: false,
   websiteUrl: null,
   appNoticeEnabled: false,
   appNoticeTitle: null,
