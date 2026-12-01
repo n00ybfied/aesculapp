@@ -10,6 +10,7 @@ import { ConfirmDialogService } from '../../shared/feedback/confirm-dialog.servi
 import { parseMedicationDose } from './medication-dose';
 import { MedicationReminderService } from '../../core/medications/medication-reminder.service';
 import { CatalogueMedicine, MedicineCatalogueService, availabilityLabel } from '../../core/medicines/medicine-catalogue.service';
+import { ThemeService } from '../../core/theme/theme.service';
 
 interface MedicationForm {
   name: string;
@@ -28,6 +29,7 @@ interface MedicationForm {
 export class MedicationsPage implements OnDestroy {
   private readonly medicationsApi = inject(MedicationService);
   private readonly catalogue = inject(MedicineCatalogueService);
+  protected readonly theme = inject(ThemeService);
   private readonly reminders = inject(MedicationReminderService);
   private readonly messages = inject(StatusMessageService);
   private readonly familyApi = inject(FamilyService);
@@ -71,6 +73,7 @@ export class MedicationsPage implements OnDestroy {
   protected closeEditor(): void { this.editorOpen.set(false); this.resetForm(); }
   protected catalogueInput(event: Event): void { this.searchCatalogue((event.target as HTMLInputElement).value); }
   protected searchCatalogue(value: string): void {
+    if (!this.theme.medicineAvailabilityEnabled) return;
     this.catalogueResults.set([]); this.catalogueError.set(false);
     clearTimeout(this.catalogueTimer);
     const revision = ++this.catalogueRevision;
