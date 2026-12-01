@@ -190,6 +190,13 @@ try {
     expectsStatus(fn () => $brandingA->update(new Symfony\Component\HttpFoundation\Request([], ['redemptionDurationMinutes' => '61', 'appointmentBookingFutureDays' => '28', 'appointmentCancellationHours' => '24'])), 422);
     expectsStatus(fn () => $brandingA->update(new Symfony\Component\HttpFoundation\Request([], ['redemptionDurationMinutes' => '7', 'appointmentBookingFutureDays' => '28', 'appointmentCancellationHours' => '24'])), 200);
     authorizationCheck($activeTenant->getRedemptionDurationMinutes() === 7, 'The redemption duration must be saved for this tenant.');
+    expectsStatus(fn () => $brandingA->update(new Symfony\Component\HttpFoundation\Request([], ['medicineAvailabilityAssumeFreshForDebug' => 'true', 'appointmentBookingFutureDays' => '28', 'appointmentCancellationHours' => '24'])), 403);
+    authorizationCheck(!$activeTenant->assumesMedicineAvailabilityFreshForDebug(), 'Tenant staff must not enable stale medicine availability.');
+    authenticate($storage, $adminA, ['ROLE_TENANT_ADMIN']);
+    expectsStatus(fn () => $brandingA->update(new Symfony\Component\HttpFoundation\Request([], ['medicineAvailabilityAssumeFreshForDebug' => 'true', 'appointmentBookingFutureDays' => '28', 'appointmentCancellationHours' => '24'])), 200);
+    authorizationCheck($activeTenant->assumesMedicineAvailabilityFreshForDebug(), 'Tenant admin may enable the medicine debug override.');
+    expectsStatus(fn () => $brandingA->update(new Symfony\Component\HttpFoundation\Request([], ['medicineAvailabilityAssumeFreshForDebug' => 'false', 'appointmentBookingFutureDays' => '28', 'appointmentCancellationHours' => '24'])), 200);
+    authenticate($storage, $staffA, ['ROLE_TENANT_STAFF']);
     expectsStatus(fn () => $rewardsA->adminOne($rewardB->getId() ?? 0, new Symfony\Component\HttpFoundation\Request()), 404);
     expectsStatus(fn () => $rewardsA->changeVisibility($rewardB->getId() ?? 0, new Symfony\Component\HttpFoundation\Request(content: json_encode(['isVisible' => false,], JSON_THROW_ON_ERROR))), 404);
     expectsStatus(fn () => $customersA->get($customerB->getId() ?? 0, new Symfony\Component\HttpFoundation\Request()), 404);

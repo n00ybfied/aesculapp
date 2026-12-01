@@ -21,7 +21,7 @@ import { AdminMedicineDebugService, MedicineDebugResponse } from '../../core/med
         <div class="table-scroll"><table><thead><tr><th>PZN</th><th>Name</th><th>Packung</th><th>Edition</th><th>Liefercode</th><th>Bestand</th><th>Reserviert*</th><th>AEP</th><th>KVP</th><th>AVP</th></tr></thead><tbody>
           @for (row of data.rows; track row.pzn) { <tr><td>{{ row.pzn }}</td><td>{{ row.name }}</td><td>{{ row.pack }}</td><td>{{ row.edition }}</td><td>{{ row.delivery_code || 'leer' }}</td><td>{{ row.stock_qty ?? '–' }}</td><td>{{ row.reserved_qty ?? '–' }}</td><td>{{ euro(row.aep_cents) }}</td><td>{{ euro(row.kvp_cents) }}</td><td>{{ euro(row.avp_cents) }}</td></tr> }
         </tbody></table></div>
-        <p class="hint">*Die Bedeutung des dritten ApoScout-Werts ist noch nicht bestätigt. Leerer Liefercode wird vorläufig als lieferbar behandelt. Veraltete Bestände gelten in der Kunden-App als unbekannt.</p>
+        <p class="hint">*Die Bedeutung des dritten ApoScout-Werts ist noch nicht bestätigt. Leerer Liefercode wird vorläufig als lieferbar behandelt. Veraltete Bestände gelten normalerweise als unbekannt; nur der ausdrücklich aktivierte Debugmodus berechnet daraus Teststatus.</p>
       }
     </section>
   `,

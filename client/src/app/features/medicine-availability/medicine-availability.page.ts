@@ -1,6 +1,7 @@
 import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CatalogueMedicine, MedicineCatalogueService, availabilityLabel } from '../../core/medicines/medicine-catalogue.service';
+import { ThemeService } from '../../core/theme/theme.service';
 
 @Component({
   selector: 'app-medicine-availability-page',
@@ -10,6 +11,7 @@ import { CatalogueMedicine, MedicineCatalogueService, availabilityLabel } from '
       <p class="text-sm font-semibold text-primary">APOTHEKE</p>
       <h1 class="mt-1 text-3xl font-bold">Medikamentenverfügbarkeit</h1>
       <p class="mt-2 text-sm leading-6 text-muted">Suchen Sie nach einem Medikamentennamen. Die Anzeige ist eine Momentaufnahme; fragen Sie bei dringendem Bedarf direkt in der Apotheke nach.</p>
+      @if (theme.medicineAvailabilityAssumeFreshForDebug) { <p class="mt-4 rounded-xl border border-warning bg-accent p-3 text-sm font-semibold text-foreground" role="status">Testdaten: Der Apothekenbestand ist veraltet. Die folgenden Verfügbarkeiten dienen nur zum Ausprobieren und sagen nichts über den aktuellen Bestand aus.</p> }
       <label class="mt-6 block text-sm font-semibold" for="medicine-query">Medikament suchen</label>
       <input id="medicine-query" name="medicine-query" type="search" autocomplete="off" class="mt-2 min-h-12 w-full rounded-xl border border-border bg-surface px-4 outline-none focus:border-primary" [ngModel]="query()" (ngModelChange)="search($event)" placeholder="Name eingeben" />
       @if (loading()) { <p class="mt-4 text-sm text-muted" role="status">Suche läuft …</p> }
@@ -30,6 +32,7 @@ import { CatalogueMedicine, MedicineCatalogueService, availabilityLabel } from '
 })
 export class MedicineAvailabilityPage implements OnDestroy {
   private readonly catalogue = inject(MedicineCatalogueService);
+  protected readonly theme = inject(ThemeService);
   protected readonly query = signal('');
   protected readonly results = signal<readonly CatalogueMedicine[]>([]);
   protected readonly loading = signal(false);
