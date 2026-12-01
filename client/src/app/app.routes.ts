@@ -1,6 +1,11 @@
-import { Routes } from '@angular/router';
+import { Routes, CanActivateFn, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { ThemeService } from './core/theme/theme.service';
 import { authGuard, authenticatedGuard, customerSetupGuard, guestGuard } from './core/auth/auth.guards';
 import { AppShellComponent } from './shared/layout/app-shell.component';
+
+const medicineAvailabilityGuard: CanActivateFn = () =>
+  inject(ThemeService).medicineAvailabilityEnabled || inject(Router).createUrlTree(['/medikamente']);
 
 export const routes: Routes = [
   {
@@ -142,6 +147,7 @@ export const routes: Routes = [
         loadComponent: () => import('./features/medications/medications.page').then((module) => module.MedicationsPage),
         title: 'Medikamentenplan | Aesculapp',
       },
+      { path: 'medikamente/verfuegbarkeit', canActivate: [medicineAvailabilityGuard], loadComponent: () => import('./features/medicine-availability/medicine-availability.page').then((module) => module.MedicineAvailabilityPage), title: 'Medikamentenverfügbarkeit | Aesculapp' },
       { path: 'familie', loadComponent: () => import('./features/family/family.page').then((module) => module.FamilyPage), title: 'Familienzugang | Aesculapp' },
       { path: 'kontakt', loadComponent: () => import('./features/contact/contact.page').then((module) => module.ContactPage), title: 'Kontakt | Aesculapp' },
       {
