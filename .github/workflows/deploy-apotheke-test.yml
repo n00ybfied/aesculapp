@@ -102,6 +102,7 @@ jobs:
           set -euo pipefail
           install -D -m 644 ops/world4you/account-deletion/index.html client/dist/aesculapp/browser/konto-loeschen/index.html
           install -D -m 644 ops/world4you/terms/index.html client/dist/aesculapp/browser/nutzungsbedingungen/index.html
+          install -m 644 ops/world4you/terms/.htaccess client/dist/aesculapp/browser/nutzungsbedingungen/.htaccess
           rsync -az --delete --exclude='/downloads/' client/dist/aesculapp/browser/ "$DEPLOY_HOST:$DEPLOY_HOME/web/aesculapp-client/"
           rsync -az --delete admin/dist/admin/browser/ "$DEPLOY_HOST:$DEPLOY_HOME/web/aesculapp-admin/"
           rsync -az --delete \
