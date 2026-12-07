@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App-Konto löschen | Stadtapotheke Trofaiach</title>
+  <meta name="description" content="So löschen Sie Ihr Kundenkonto und die zugehörigen Daten der App Stadtapotheke Trofaiach.">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #eff5f8;
+      --surface: #fff;
+      --text: #203340;
+      --muted: #435d6e;
+      --primary: #2b6688;
+      --border: #cddce5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(1rem, 5vw, 3rem);
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    main { max-width: 42rem; margin-inline: auto; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: .25rem 0 .65rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+    h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.3; }
+    p { margin: 0; }
+    p + p { margin-top: .75rem; }
+    .app-name { color: var(--primary); font-weight: 700; }
+    .intro, .details { color: var(--muted); }
+
+    section {
+      margin-top: 1rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    a { color: var(--primary); overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+
+    .action {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .65rem 1rem;
+      border-radius: .6rem;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .action:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="app-name">Stadtapotheke Trofaiach</p>
+      <h1>App-Konto löschen</h1>
+      <p class="intro">Hier können Sie Ihr Kundenkonto und die dazugehörigen Daten löschen lassen. Sie brauchen dafür keine installierte App.</p>
+    </header>
+
+    <section aria-labelledby="delete-online">
+      <h2 id="delete-online">Konto im Browser löschen</h2>
+      <p>Melden Sie sich mit Ihrem Kundenkonto an, geben Sie auf der Löschseite Ihr aktuelles Passwort ein und bestätigen Sie die Löschung. Die Löschung ist endgültig.</p>
+      <a class="action" href="/profil/konto-loeschen">Zur Kontolöschung</a>
+    </section>
+
+    <section aria-labelledby="delete-email">
+      <h2 id="delete-email">Löschung per E-Mail beantragen</h2>
+      <p>Wenn Sie sich nicht anmelden können, schreiben Sie uns an <a href="mailto:info@stadtapotheke-trofaiach.at?subject=Stadtapotheke%20Trofaiach%20App%20%E2%80%93%20Kontol%C3%B6schung">info@stadtapotheke-trofaiach.at</a>. Geben Sie die E-Mail-Adresse Ihres App-Kontos an. Die Apotheke meldet sich bei Ihnen, falls sie Angaben zur Bestätigung Ihrer Identität benötigt.</p>
+      <p class="details">Bitte senden Sie kein Passwort und keine Gesundheitsdaten per E-Mail.</p>
+    </section>
+
+    <section aria-labelledby="deleted-data">
+      <h2 id="deleted-data">Welche Daten werden gelöscht?</h2>
+      <p>Ihr Kundenkonto bei dieser Apotheke und die zugehörigen Daten, zum Beispiel Profilangaben, Termine, Chats, Medikamentenplan, Gutscheine und Punkte. Andere Apotheken- oder Mitarbeiterzugänge bleiben bestehen.</p>
+    </section>
+  </main>
+</body>
+</html>

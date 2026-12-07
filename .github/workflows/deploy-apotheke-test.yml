@@ -100,6 +100,7 @@ jobs:
       - name: Deploy build artifacts
         run: |
           set -euo pipefail
+          install -D -m 644 ops/world4you/account-deletion/index.html client/dist/aesculapp/browser/konto-loeschen/index.html
           rsync -az --delete --exclude='/downloads/' client/dist/aesculapp/browser/ "$DEPLOY_HOST:$DEPLOY_HOME/web/aesculapp-client/"
           rsync -az --delete admin/dist/admin/browser/ "$DEPLOY_HOST:$DEPLOY_HOME/web/aesculapp-admin/"
           rsync -az --delete \
