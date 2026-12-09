@@ -1,4 +1,4 @@
-name: iOS TestFlight build
+name: iOS TestFlight – Stadt-Apotheke Trofaiach
 
 on:
   workflow_dispatch:
@@ -14,12 +14,14 @@ permissions:
 
 jobs:
   build:
-    name: Sign pharmacy iOS test app
+    name: Sign Stadt-Apotheke Trofaiach iOS app
     runs-on: macos-26
     timeout-minutes: 60
+    environment: ios-apotheke
     env:
-      AESCULAPP_NATIVE_TARGET: ios-test
-      BUNDLE_ID: at.floatbox.aesculapp.sta.test
+      AESCULAPP_NATIVE_TARGET: apotheke
+      BUNDLE_ID: at.stadtapotheke.trofaiach
+      EXPECTED_TEAM_ID: 83T8867638
 
     steps:
       - name: Check out source
@@ -59,8 +61,8 @@ jobs:
           profile_name="$(/usr/libexec/PlistBuddy -c 'Print :Name' "$profile_plist")"
           team_id="$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$profile_plist")"
           application_id="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$profile_plist")"
-          if [[ "$application_id" != "$team_id.$BUNDLE_ID" ]]; then
-            echo 'Das Provisioning Profile gehört nicht zur iOS-Test-App.' >&2
+          if [[ "$team_id" != "$EXPECTED_TEAM_ID" || "$application_id" != "$EXPECTED_TEAM_ID.$BUNDLE_ID" ]]; then
+            echo 'Das Provisioning Profile gehört nicht zur iOS-App des Apothekenteams.' >&2
             exit 1
           fi
           if ! /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.associated-domains' "$profile_plist" >/dev/null 2>&1; then
@@ -83,13 +85,14 @@ jobs:
           echo "IOS_PROFILE_UUID=$profile_uuid" >> "$GITHUB_ENV"
           echo "IOS_TEAM_ID=$team_id" >> "$GITHUB_ENV"
 
-      - name: Build pharmacy test client
+      - name: Build pharmacy client
         working-directory: client
         run: |
           npm ci
           npm run test:links
           npm run build:apotheke-native
           npx cap sync ios
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName Stadt-Apotheke Trofaiach' ios/App/App/Info.plist
 
       - name: Archive signed iOS app
         working-directory: client/ios/App
@@ -102,8 +105,12 @@ jobs:
             -archivePath "$RUNNER_TEMP/AesculApp-TestFlight.xcarchive" \
             IOS_TEAM_ID="$IOS_TEAM_ID" \
             IOS_PROFILE_NAME="$IOS_PROFILE_NAME" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             archive
+          archive_app="$RUNNER_TEMP/AesculApp-TestFlight.xcarchive/Products/Applications/App.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$archive_app/Info.plist")" = "$BUNDLE_ID"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$archive_app/Info.plist")" = 'Stadt-Apotheke Trofaiach'
 
       - name: Export signed IPA
         run: |
