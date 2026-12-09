@@ -3,6 +3,21 @@
     "apps": [],
     "details": [
       {
+        "appID": "83T8867638.at.stadtapotheke.trofaiach",
+        "paths": [
+          "/passwort-zuruecksetzen",
+          "/e-mail-bestaetigen",
+          "/e-mail-aendern",
+          "/registrierung",
+          "/familie",
+          "/termine/meine",
+          "/chat",
+          "/news/*",
+          "/freunde-einladen",
+          "/profil/bearbeiten"
+        ]
+      },
+      {
         "appID": "R328924CNP.at.floatbox.aesculapp.sta.test",
         "paths": [
           "/passwort-zuruecksetzen",
